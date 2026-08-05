@@ -109,6 +109,29 @@ GET https://vibewquest-be.onrender.com/api/v1/{studentId}/{collectionName}
 
 ---
 
+## 4. Update Data
+
+```http
+PUT https://vibewquest-be.onrender.com/api/v1/{studentId}/{collectionName}/{documentId}
+Content-Type: application/json
+```
+
+```json
+{
+  "completed":true
+}
+```
+
+---
+
+## 5. Delete Data
+
+```http
+DELETE https://vibewquest-be.onrender.com/api/v1/{studentId}/{collectionName}/{documentId}
+```
+
+---
+
 # API Reference
 
 | Method | Endpoint | Description | Request Body | Response |
@@ -116,6 +139,8 @@ GET https://vibewquest-be.onrender.com/api/v1/{studentId}/{collectionName}
 | GET | `/api/v1/init` | Creates a new student workspace | None | `studentId`, `apiUrl` |
 | POST | `/api/v1/{studentId}/{collection}` | Creates a document | Any JSON | Created document |
 | GET | `/api/v1/{studentId}/{collection}` | Retrieves all documents | None | Array of documents |
+| PUT | `/api/v1/{studentId}/{collection}/{documentId}` | Updates a specific document | Any JSON | Success message |
+| DELETE | `/api/v1/{studentId}/{collection}/{documentId}` | Deletes a specific document | None | Success message |
 
 ## Response Codes
 
