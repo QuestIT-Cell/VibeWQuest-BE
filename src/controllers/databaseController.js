@@ -89,3 +89,50 @@ exports.getDocuments = async (req, res) => {
     res.status(500).json({ error: 'Failed to fetch documents.', details: error.message });
   }
 };
+
+exports.updateDocument = async (req, res) => {
+  try {
+    if (!db) {
+      return res.status(500).json({ error: 'Firestore database not initialized.' });
+    }
+
+    const { studentId, collectionName, documentId } = req.params;
+    const data = req.body;
+
+    if (!data || Object.keys(data).length === 0) {
+      return res.status(400).json({ error: 'Request body cannot be empty.' });
+    }
+
+    const docRef = db.collection(ROOT_COLLECTION).doc(studentId).collection(collectionName).doc(documentId);
+    await docRef.set(data, { merge: true });
+
+    res.status(200).json({
+      success: true,
+      message: 'Document updated successfully.'
+    });
+  } catch (error) {
+    console.error('Error updating document:', error);
+    res.status(500).json({ error: 'Failed to update document.', details: error.message });
+  }
+};
+
+exports.deleteDocument = async (req, res) => {
+  try {
+    if (!db) {
+      return res.status(500).json({ error: 'Firestore database not initialized.' });
+    }
+
+    const { studentId, collectionName, documentId } = req.params;
+
+    const docRef = db.collection(ROOT_COLLECTION).doc(studentId).collection(collectionName).doc(documentId);
+    await docRef.delete();
+
+    res.status(200).json({
+      success: true,
+      message: 'Document deleted successfully.'
+    });
+  } catch (error) {
+    console.error('Error deleting document:', error);
+    res.status(500).json({ error: 'Failed to delete document.', details: error.message });
+  }
+};
