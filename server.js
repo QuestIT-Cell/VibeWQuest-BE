@@ -9,18 +9,8 @@ const PORT = process.env.PORT || 8080;
 // Middleware
 app.use(express.json());
 
-// CORS Configuration
-const allowedOrigins = ['http://localhost:3000', 'http://localhost:5173'];
-app.use(cors({
-  origin: function (origin, callback) {
-    // Allow requests with no origin (like mobile apps or curl requests)
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  }
-}));
+// CORS Configuration - Fully open for workshop deployments
+app.use(cors());
 
 // Routes
 app.use('/api/v1', apiRoutes);
